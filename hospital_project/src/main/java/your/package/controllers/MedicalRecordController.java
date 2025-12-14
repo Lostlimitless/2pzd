@@ -1,0 +1,16 @@
+package your.package.controllers;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import your.package.model.MedicalRecord;
+
+@Controller
+@RequestMapping("/record")
+public class MedicalRecordController {
+    @GetMapping("/edit")
+    public String edit(Model model) {
+        model.addAttribute("record", new MedicalRecord());
+        return "record-edit";
+    }
+}
